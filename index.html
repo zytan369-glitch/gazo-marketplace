@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +49,6 @@ footer{text-align:center;padding:30px;color:#777}
 <h2>Explore Products</h2>
 <div class="products" id="products"></div>
 </main>
-
 <div class="details" id="details">
 <div class="panel">
 <button class="close" onclick="closeDetails()">✕ Close</button>
@@ -60,9 +60,7 @@ footer{text-align:center;padding:30px;color:#777}
 <button class="action" id="detailAdd">Add to Cart</button>
 </div>
 </div>
-
 <footer>GAZO © 2026 | Your marketplace starts here.</footer>
-
 <script>
 const items=[
 {name:"Classic T-Shirt",price:499,category:"Fashion",emoji:"👕",description:"A comfortable everyday T-shirt. Demo product."},
@@ -75,20 +73,16 @@ const items=[
 {name:"Notebook",price:99,category:"Books",emoji:"📓",description:"A notebook for your notes. Demo product."},
 {name:"Game Controller",price:999,category:"Gaming",emoji:"🎮",description:"A gaming controller. Demo product."}
 ];
-
 let selected="All";
 let cart=0;
-
 function filter(category){
 selected=category;
 showProducts();
 }
-
 function addCart(){
 cart++;
 document.getElementById("count").textContent=cart;
 }
-
 function openDetails(index){
 let p=items[index];
 document.getElementById("detailEmoji").textContent=p.emoji;
@@ -98,11 +92,9 @@ document.getElementById("detailDescription").textContent=p.description;
 document.getElementById("detailAdd").onclick=addCart;
 document.getElementById("details").style.display="flex";
 }
-
 function closeDetails(){
 document.getElementById("details").style.display="none";
 }
-
 function showProducts(){
 let search=document.getElementById("search").value.toLowerCase();
 let filtered=items.map((p,i)=>({...p,index:i})).filter(p=>(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(search));
@@ -114,7 +106,6 @@ document.getElementById("products").innerHTML=filtered.map(p=>`
 <button onclick="openDetails(${p.index})">View Details</button>
 </div>`).join("");
 }
-
 showProducts();
 </script>
 </body>
