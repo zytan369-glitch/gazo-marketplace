@@ -1,55 +1,79 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAZO - Online Marketplace</title>
+<title>GAZO Marketplace</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f7f7;color:#171717}
-header{background:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:900;letter-spacing:3px}
-.search{width:92%;padding:14px;margin:18px 4%;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.hero{background:#171717;color:white;margin:15px;padding:35px 22px;border-radius:12px}
-.hero h1{font-size:32px;margin-bottom:12px}
-.hero p{color:#ddd}
-h2{margin:25px 16px 12px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding:12px 16px}
-.categories span{background:white;padding:15px;border-radius:9px;white-space:nowrap}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.product{background:white;padding:14px;border-radius:10px}
-.picture{height:120px;background:#eee;border-radius:8px;display:grid;place-items:center;font-size:42px;margin-bottom:12px}
-.product p{color:#777;font-size:13px;margin-top:7px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#171717}
+header{background:#111;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.cart{font-weight:bold}
+main{padding:24px 5%;max-width:1100px;margin:auto}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin:15px 0}
+h1{font-size:30px;margin-bottom:8px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.categories button{border:0;background:white;padding:10px 15px;border-radius:20px;cursor:pointer}
+h2{margin-top:28px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.product{background:white;border-radius:13px;padding:14px}
+.photo{height:115px;background:#f0f1f3;border-radius:10px;display:grid;place-items:center;font-size:55px}
+.product h3{font-size:16px;margin:12px 0 5px}
+.price{font-weight:bold;margin:8px 0}
+.product button{width:100%;padding:10px;border:0;background:#111;color:white;border-radius:8px}
 footer{text-align:center;padding:30px;color:#777}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">GAZO.</div>
-<div>🛒 Cart</div>
+<div class="cart">🛒 Cart: <span id="count">0</span></div>
 </header>
-<input class="search" placeholder="Search products on GAZO...">
-<section class="hero">
-<h1>Everything.<br>One Marketplace.</h1>
-<p>Discover products you love, all in one place.</p>
-</section>
-<h2>Shop by Category</h2>
+<main>
+<h1>Everything. One Marketplace.</h1>
+<p>Discover products for everyday life.</p>
+<input id="search" placeholder="Search products..." oninput="showProducts()">
 <div class="categories">
-<span>👕 Fashion</span>
-<span>📱 Electronics</span>
-<span>🏠 Home</span>
-<span>💄 Beauty</span>
-<span>📚 Books</span>
-<span>🎮 Gaming</span>
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Fashion')">Fashion</button>
+<button onclick="filter('Electronics')">Electronics</button>
+<button onclick="filter('Home')">Home</button>
+<button onclick="filter('Beauty')">Beauty</button>
+<button onclick="filter('Books')">Books</button>
+<button onclick="filter('Gaming')">Gaming</button>
 </div>
 <h2>Explore Products</h2>
-<div class="products">
-<div class="product"><div class="picture">👕</div><b>Fashion</b><p>Explore clothing</p></div>
-<div class="product"><div class="picture">📱</div><b>Electronics</b><p>Explore gadgets</p></div>
-<div class="product"><div class="picture">⌚</div><b>Accessories</b><p>Explore accessories</p></div>
-<div class="product"><div class="picture">🏠</div><b>Home</b><p>Explore home essentials</p></div>
-</div>
-<footer>© 2026 GAZO. All rights reserved.</footer>
+<div class="products" id="products"></div>
+</main>
+<footer>GAZO © 2026 | Your marketplace starts here.</footer>
+<script>
+const items=[
+{name:"Classic T-Shirt",price:499,category:"Fashion",emoji:"👕"},
+{name:"Sneakers",price:1299,category:"Fashion",emoji:"👟"},
+{name:"Headphones",price:899,category:"Electronics",emoji:"🎧"},
+{name:"Smart Watch",price:1499,category:"Electronics",emoji:"⌚"},
+{name:"Desk Lamp",price:599,category:"Home",emoji:"💡"},
+{name:"Water Bottle",price:299,category:"Home",emoji:"🧴"},
+{name:"Face Wash",price:199,category:"Beauty",emoji:"🧼"},
+{name:"Notebook",price:99,category:"Books",emoji:"📓"},
+{name:"Game Controller",price:999,category:"Gaming",emoji:"🎮"}
+];
+let selected="All",cart=0;
+function filter(category){selected=category;showProducts()}
+function addCart(){cart++;document.getElementById("count").textContent=cart}
+function showProducts(){
+let search=document.getElementById("search").value.toLowerCase();
+let filtered=items.filter(p=>(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(search));
+document.getElementById("products").innerHTML=filtered.map(p=>`
+<div class="product">
+<div class="photo">${p.emoji}</div>
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}</div>
+<button onclick="addCart()">Add to Cart</button>
+</div>`).join("");
+}
+showProducts();
+</script>
 </body>
 </html>
