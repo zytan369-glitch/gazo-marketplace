@@ -3,244 +3,433 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAZO Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAZO - Everything. One Marketplace.</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#171717}
-header{background:#111;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#1264e8;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{font-size:27px;font-weight:900;letter-spacing:2px}
-header button{background:white;color:#111;border:0;padding:10px 13px;border-radius:8px;font-weight:bold}
-main{padding:24px 5%;max-width:1100px;margin:auto}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px;margin:9px 0}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
-.categories button{border:0;background:white;padding:10px 15px;border-radius:20px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.product,.cart-item{background:white;border-radius:13px;padding:14px}
-.photo{height:115px;background:#f0f1f3;border-radius:10px;display:grid;place-items:center;font-size:55px}
-.product h3{font-size:16px}
-.price{font-weight:bold;margin:8px 0}
-button{cursor:pointer}
-.product button,.action{width:100%;padding:11px;border:0;background:#111;color:white;border-radius:8px;margin-top:8px}
-.details{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:18px;z-index:5}
-.panel{background:white;border-radius:15px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
-.bigphoto{text-align:center;font-size:90px;background:#f0f1f3;padding:25px;border-radius:12px}
-.close{float:right;background:#eee;border:0;padding:8px 12px;border-radius:7px}
-.cart-item{margin:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.quantity{display:flex;align-items:center;gap:12px;margin-top:8px}
-.quantity button,.remove{border:0;background:#eee;padding:8px 12px;border-radius:6px}
-.remove{color:#b00020}
-.total{font-size:21px;font-weight:bold;margin:20px 0}
-.auth{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:18px;z-index:8}
-.auth-box{background:white;padding:24px;border-radius:15px;width:100%;max-width:390px;max-height:90vh;overflow:auto}
-.auth-box h2{margin-top:5px}
-.auth-box button{padding:12px;border:0;border-radius:8px;margin-top:10px}
-.auth-main{background:#111;color:white;width:100%}
-.auth-link{background:#eee;width:100%}
-.profile{text-align:center;padding:15px}
-.avatar{font-size:65px}
-footer{text-align:center;padding:30px;color:#777}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer}
+nav button{background:white;color:#1264e8}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{background:#1264e8;color:white;padding:35px 20px;border-radius:16px;text-align:center;margin:10px 0 22px}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{margin:0}
+.search{width:100%;padding:14px;border:1px solid #d5dce8;border-radius:9px;font-size:16px;margin:10px 0 15px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.categories button{background:#e5edfb;color:#174c9d}
+.categories button.active{background:#1264e8;color:white}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.primary{background:#1264e8;color:white}
+.secondary{background:#e5edfb;color:#174c9d}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.product{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 9px #17203312}
+.product img{width:100%;height:165px;object-fit:cover;background:#e8edf5}
+.product-info{padding:13px}
+.product-info h3{margin:4px 0 8px;font-size:17px}
+.price{font-weight:bold;color:#1264e8;font-size:18px}
+.product-info button{width:100%;margin-top:8px}
+.panel{background:white;padding:20px;border-radius:13px;margin:18px 0;box-shadow:0 2px 9px #17203312}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;overflow:auto;padding:20px}
+.modal-content{background:white;max-width:480px;margin:35px auto;padding:22px;border-radius:14px;position:relative}
+.modal-content input,.modal-content textarea,.modal-content select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd5e3;border-radius:8px;font:inherit}
+.modal-content textarea{min-height:85px;resize:vertical}
+.modal-content label{font-weight:bold;font-size:14px}
+.close{float:right;background:#edf1f7;color:#172033}
+.detail-image{width:100%;max-height:240px;object-fit:contain;background:#f1f4f9;border-radius:10px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e6eaf0;padding:12px 0;flex-wrap:wrap}
+.cart-row button{padding:7px 11px}
+.small-button{background:#edf1f7;color:#172033}
+footer{text-align:center;padding:25px;color:#64748b}
+.notice{font-size:13px;color:#64748b;line-height:1.5}
+.hidden{display:none}
+@media(max-width:500px){header{padding:14px}main{padding:14px}.hero h1{font-size:27px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">GAZO.</div>
-<div>
-<button onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
-<button onclick="openAccount()" id="accountBtn">Login</button>
-</div>
+  <div class="logo">GAZO</div>
+  <nav>
+    <button onclick="showHome()">Home</button>
+    <button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="openAddProduct()">+ Add Product</button>
+    <button id="accountButton" onclick="openAccount()">Login</button>
+  </nav>
 </header>
 
 <main>
-<h1>Everything. One Marketplace.</h1>
-<p>Discover products for everyday life.</p>
-<input id="search" placeholder="Search products..." oninput="showProducts()">
-<div class="categories">
-<button onclick="filter('All')">All</button>
-<button onclick="filter('Fashion')">Fashion</button>
-<button onclick="filter('Electronics')">Electronics</button>
-<button onclick="filter('Home')">Home</button>
-<button onclick="filter('Beauty')">Beauty</button>
-<button onclick="filter('Books')">Books</button>
-<button onclick="filter('Gaming')">Gaming</button>
-</div>
-<h2>Explore Products</h2>
-<div class="products" id="products"></div>
+  <section class="hero">
+    <h1>Everything. One Marketplace.</h1>
+    <p>Discover products you'll love.</p>
+  </section>
+
+  <input class="search" id="searchInput" placeholder="Search products..." oninput="renderProducts()">
+
+  <div class="categories" id="categories">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Fashion',this)">Fashion</button>
+    <button onclick="setCategory('Electronics',this)">Electronics</button>
+    <button onclick="setCategory('Home',this)">Home</button>
+    <button onclick="setCategory('Beauty',this)">Beauty</button>
+    <button onclick="setCategory('Books',this)">Books</button>
+    <button onclick="setCategory('Gaming',this)">Gaming</button>
+  </div>
+
+  <div class="section-title">
+    <h2>Explore Products</h2>
+    <button class="primary" onclick="openAddProduct()">+ Add Product</button>
+  </div>
+
+  <div class="products" id="productGrid"></div>
+  <p id="emptyMessage" class="notice hidden">No products found. Try another search.</p>
 </main>
 
-<div class="details" id="details">
-<div class="panel">
-<button class="close" onclick="closeDetails()">✕ Close</button>
-<div style="clear:both"></div>
-<div class="bigphoto" id="detailEmoji"></div>
-<h2 id="detailName"></h2>
-<h2 id="detailPrice"></h2>
-<p id="detailDescription"></p>
-<button class="action" id="detailAdd">Add to Cart</button>
-</div>
+<footer>© 2026 GAZO Marketplace</footer>
+
+<!-- PRODUCT DETAILS -->
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('detailsModal')">Close</button>
+    <div id="detailsContent"></div>
+  </div>
 </div>
 
-<div class="details" id="cartPage">
-<div class="panel">
-<button class="close" onclick="closeCart()">✕ Close</button>
-<div style="clear:both"></div>
-<h2>Your Shopping Cart 🛒</h2>
-<div id="cartItems"></div>
-<div class="total" id="total">Total: ₹0</div>
-<p id="emptyMessage">Your cart is empty.</p>
-</div>
+<!-- ADD PRODUCT -->
+<div class="modal" id="addModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('addModal')">Close</button>
+    <h2>Add a Product</h2>
+    <p class="notice">Enter the details of the product you want to list.</p>
+
+    <form id="productForm">
+      <label>Product Name</label>
+      <input id="newName" required maxlength="70" placeholder="Enter product name">
+
+      <label>Price (₹)</label>
+      <input id="newPrice" type="number" min="1" step="1" required placeholder="Enter price">
+
+      <label>Image URL (optional)</label>
+      <input id="newImage" type="url" placeholder="Paste an image URL">
+
+      <label>Description</label>
+      <textarea id="newDescription" required maxlength="500" placeholder="Describe your product"></textarea>
+
+      <label>Category</label>
+      <select id="newCategory" required>
+        <option value="Fashion">Fashion</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Home">Home</option>
+        <option value="Beauty">Beauty</option>
+        <option value="Books">Books</option>
+        <option value="Gaming">Gaming</option>
+      </select>
+
+      <button class="primary" type="submit" style="width:100%">Save Product</button>
+    </form>
+  </div>
 </div>
 
-<div class="auth" id="authPage">
-<div class="auth-box">
-<button class="close" onclick="closeAccount()">✕ Close</button>
-<div style="clear:both"></div>
-<div id="authContent"></div>
-</div>
+<!-- CART -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('cartModal')">Close</button>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal">Total: ₹0</h3>
+    <p class="notice">Demo cart only. Checkout and payments are not connected.</p>
+  </div>
 </div>
 
-<footer>GAZO © 2026 | Your marketplace starts here.</footer>
+<!-- ACCOUNT -->
+<div class="modal" id="accountModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('accountModal')">Close</button>
+    <div id="accountContent"></div>
+  </div>
+</div>
 
 <script>
-const items=[
-{name:"Classic T-Shirt",price:499,category:"Fashion",emoji:"👕",description:"A comfortable everyday T-shirt. Demo product."},
-{name:"Sneakers",price:1299,category:"Fashion",emoji:"👟",description:"Casual sneakers for everyday use. Demo product."},
-{name:"Headphones",price:899,category:"Electronics",emoji:"🎧",description:"Enjoy your favourite music. Demo product."},
-{name:"Smart Watch",price:1499,category:"Electronics",emoji:"⌚",description:"A stylish smartwatch. Demo product."},
-{name:"Desk Lamp",price:599,category:"Home",emoji:"💡",description:"A useful lamp for your desk. Demo product."},
-{name:"Water Bottle",price:299,category:"Home",emoji:"🧴",description:"A reusable everyday bottle. Demo product."},
-{name:"Face Wash",price:199,category:"Beauty",emoji:"🧼",description:"A sample beauty product listing."},
-{name:"Notebook",price:99,category:"Books",emoji:"📓",description:"A notebook for your notes. Demo product."},
-{name:"Game Controller",price:999,category:"Gaming",emoji:"🎮",description:"A gaming controller. Demo product."}
+const defaultProducts = [
+ {id:1,name:"Classic T-Shirt",price:499,category:"Fashion",description:"A comfortable everyday T-shirt.",image:""},
+ {id:2,name:"Wireless Headphones",price:1299,category:"Electronics",description:"Enjoy your favourite music.",image:""},
+ {id:3,name:"Home Decor Lamp",price:799,category:"Home",description:"Add style to your room.",image:""},
+ {id:4,name:"Beauty Essentials",price:399,category:"Beauty",description:"Everyday beauty essentials.",image:""},
+ {id:5,name:"Reading Book",price:299,category:"Books",description:"A book for your collection.",image:""},
+ {id:6,name:"Gaming Mouse",price:699,category:"Gaming",description:"A mouse for your gaming setup.",image:""}
 ];
 
-let selected="All";
-let cart={};
-let customer=null;
+let products = defaultProducts.slice();
+try {
+  const saved = JSON.parse(localStorage.getItem("gazoProducts") || "null");
+  if (Array.isArray(saved)) products = saved;
+} catch(e) {}
 
-function filter(category){selected=category;showProducts()}
-function addCart(index){cart[index]=(cart[index]||0)+1;updateCart()}
+let cart = {};
+let selectedCategory = "All";
+let customer = null;
+
+function saveProducts(){
+  try {
+    localStorage.setItem("gazoProducts",JSON.stringify(products));
+  } catch(e) {
+    alert("Could not save products in this browser.");
+  }
+}
+
+function safeText(value){
+  return String(value).replace(/[&<>"']/g,function(ch){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+
+function safeImage(url){
+  try {
+    const parsed = new URL(url);
+    return ["http:","https:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch(e) {
+    return "";
+  }
+}
+
+function renderProducts(){
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+
+  const filtered = products.filter(p =>
+    (selectedCategory === "All" || p.category === selectedCategory) &&
+    (p.name.toLowerCase().includes(search) ||
+     p.description.toLowerCase().includes(search))
+  );
+
+  document.getElementById("emptyMessage").classList.toggle("hidden",filtered.length !== 0);
+
+  filtered.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "product";
+    const image = safeImage(p.image);
+    card.innerHTML = `
+      <img src="${image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23e8edf5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 font-size=%2240%22 fill=%22%231264e8%22%3EGAZO%3C/text%3E%3C/svg%3E'}" alt="${safeText(p.name)}">
+      <div class="product-info">
+        <h3>${safeText(p.name)}</h3>
+        <div class="price">₹${Number(p.price).toLocaleString("en-IN")}</div>
+        <button class="secondary" onclick="showDetails(${p.id})">View Details</button>
+        <button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function setCategory(category,button){
+  selectedCategory = category;
+  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
+
+function showHome(){
+  closeAllModals();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openAddProduct(){
+  document.getElementById("productForm").reset();
+  document.getElementById("addModal").style.display="block";
+}
+
+document.getElementById("productForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("newName").value.trim();
+  const price = Number(document.getElementById("newPrice").value);
+  const image = safeImage(document.getElementById("newImage").value.trim());
+  const description = document.getElementById("newDescription").value.trim();
+  const category = document.getElementById("newCategory").value;
+
+  if(!name || !Number.isFinite(price) || price <= 0 || !description){
+    alert("Please enter valid product details.");
+    return;
+  }
+
+  const product = {
+    id:Date.now(),
+    name:name,
+    price:price,
+    image:image,
+    description:description,
+    category:category
+  };
+
+  products.unshift(product);
+  saveProducts();
+  closeModal("addModal");
+  selectedCategory="All";
+  document.querySelectorAll(".categories button").forEach(b=>{
+    b.classList.toggle("active",b.textContent==="All");
+  });
+  document.getElementById("searchInput").value="";
+  renderProducts();
+  alert("Product added successfully!");
+});
+
+function showDetails(id){
+  const p = products.find(item=>item.id===id);
+  if(!p) return;
+  const image = safeImage(p.image);
+  document.getElementById("detailsContent").innerHTML = `
+    ${image ? `<img class="detail-image" src="${image}" alt="${safeText(p.name)}">` : ""}
+    <h2>${safeText(p.name)}</h2>
+    <p class="price">₹${Number(p.price).toLocaleString("en-IN")}</p>
+    <p>${safeText(p.description)}</p>
+    <p class="notice">Category: ${safeText(p.category)}</p>
+    <button class="primary" style="width:100%" onclick="addToCart(${p.id});closeModal('detailsModal')">Add to Cart</button>`;
+  document.getElementById("detailsModal").style.display="block";
+}
+
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCart();
+  alert("Added to cart!");
+}
+
 function updateCart(){
-let count=Object.values(cart).reduce((a,b)=>a+b,0);
-document.getElementById("count").textContent=count;
-renderCart();
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById("cartCount").textContent=count;
 }
-function openDetails(index){
-let p=items[index];
-document.getElementById("detailEmoji").textContent=p.emoji;
-document.getElementById("detailName").textContent=p.name;
-document.getElementById("detailPrice").textContent="₹"+p.price;
-document.getElementById("detailDescription").textContent=p.description;
-document.getElementById("detailAdd").onclick=()=>addCart(index);
-document.getElementById("details").style.display="flex";
+
+function openCart(){
+  const area=document.getElementById("cartItems");
+  area.innerHTML="";
+  let total=0;
+
+  Object.keys(cart).forEach(id=>{
+    const p=products.find(item=>item.id===Number(id));
+    if(!p) return;
+    const quantity=cart[id];
+    total+=p.price*quantity;
+
+    const row=document.createElement("div");
+    row.className="cart-row";
+    row.innerHTML=`
+      <div><strong>${safeText(p.name)}</strong><br>₹${p.price} × ${quantity}</div>
+      <div>
+        <button class="small-button" onclick="changeQuantity(${p.id},-1)">−</button>
+        <button class="small-button" onclick="changeQuantity(${p.id},1)">+</button>
+        <button class="small-button" onclick="removeFromCart(${p.id})">Remove</button>
+      </div>`;
+    area.appendChild(row);
+  });
+
+  if(!area.children.length) area.innerHTML="<p>Your cart is empty.</p>";
+  document.getElementById("cartTotal").textContent="Total: ₹"+total.toLocaleString("en-IN");
+  document.getElementById("cartModal").style.display="block";
 }
-function closeDetails(){document.getElementById("details").style.display="none"}
-function openCart(){renderCart();document.getElementById("cartPage").style.display="flex"}
-function closeCart(){document.getElementById("cartPage").style.display="none"}
-function changeQuantity(index,amount){
-cart[index]=(cart[index]||0)+amount;
-if(cart[index]<=0)delete cart[index];
-updateCart();
+
+function changeQuantity(id,change){
+  cart[id]=(cart[id]||0)+change;
+  if(cart[id]<=0) delete cart[id];
+  updateCart();
+  openCart();
 }
-function removeItem(index){delete cart[index];updateCart()}
-function renderCart(){
-let container=document.getElementById("cartItems");
-let keys=Object.keys(cart);
-let total=0;
-container.innerHTML=keys.map(key=>{
-let i=Number(key),p=items[i],q=cart[i];
-total+=p.price*q;
-return `<div class="cart-item">
-<div style="font-size:35px">${p.emoji}</div>
-<div style="flex:1"><strong>${p.name}</strong><div>₹${p.price}</div>
-<div class="quantity">
-<button onclick="changeQuantity(${i},-1)">−</button>
-<span>${q}</span>
-<button onclick="changeQuantity(${i},1)">+</button>
-</div>
-<button class="remove" onclick="removeItem(${i})">Remove</button>
-</div></div>`;
-}).join("");
-document.getElementById("total").textContent="Total: ₹"+total;
-document.getElementById("emptyMessage").style.display=keys.length?"none":"block";
-}
-function showProducts(){
-let search=document.getElementById("search").value.toLowerCase();
-let filtered=items.map((p,i)=>({...p,index:i})).filter(p=>
-(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(search));
-document.getElementById("products").innerHTML=filtered.map(p=>`
-<div class="product">
-<div class="photo">${p.emoji}</div>
-<h3>${p.name}</h3>
-<div class="price">₹${p.price}</div>
-<button onclick="openDetails(${p.index})">View Details</button>
-</div>`).join("");
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCart();
+  openCart();
 }
 
 function openAccount(){
-document.getElementById("authPage").style.display="flex";
-if(customer){showProfile();return}
-showLogin();
+  const area=document.getElementById("accountContent");
+
+  if(customer){
+    area.innerHTML=`
+      <h2>Your Profile</h2>
+      <p><strong>Name:</strong> ${safeText(customer.name)}</p>
+      <p><strong>Email:</strong> ${safeText(customer.email)}</p>
+      <p class="notice">Demo profile only. This is not a real secure account.</p>
+      <button class="primary" style="width:100%" onclick="logout()">Logout</button>`;
+  } else {
+    showLogin();
+  }
+  document.getElementById("accountModal").style.display="block";
 }
-function closeAccount(){document.getElementById("authPage").style.display="none"}
+
 function showLogin(){
-document.getElementById("authContent").innerHTML=`
-<h2>Welcome Back</h2>
-<p>Login to your GAZO demo profile.</p>
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button class="auth-main" onclick="login()">Login</button>
-<button class="auth-link" onclick="showSignup()">Create an account</button>
-<p style="font-size:12px;color:#777">Demo only. Do not enter a real password.</p>`;
+  document.getElementById("accountContent").innerHTML=`
+    <h2>Login to GAZO</h2>
+    <form onsubmit="loginDemo(event)">
+      <label>Email</label>
+      <input id="loginEmail" type="email" required placeholder="Enter email">
+      <label>Password</label>
+      <input id="loginPassword" type="password" required placeholder="Enter any demo password">
+      <button class="primary" style="width:100%">Login</button>
+    </form>
+    <p>New to GAZO? <a href="#" onclick="showSignup();return false">Create an account</a></p>
+    <p class="notice">Demo only. Do not enter a real password.</p>`;
 }
+
 function showSignup(){
-document.getElementById("authContent").innerHTML=`
-<h2>Create Account</h2>
-<p>Try the GAZO demo profile.</p>
-<input id="signupName" placeholder="Your name">
-<input id="signupEmail" type="email" placeholder="Email address">
-<input id="signupPassword" type="password" placeholder="Demo password">
-<button class="auth-main" onclick="signup()">Sign Up</button>
-<button class="auth-link" onclick="showLogin()">Already have an account? Login</button>
-<p style="font-size:12px;color:#777">Demo only. Details are not securely stored.</p>`;
+  document.getElementById("accountContent").innerHTML=`
+    <h2>Create Account</h2>
+    <form onsubmit="signupDemo(event)">
+      <label>Your Name</label>
+      <input id="signupName" required placeholder="Enter your name">
+      <label>Email</label>
+      <input id="signupEmail" type="email" required placeholder="Enter email">
+      <label>Password</label>
+      <input id="signupPassword" type="password" required placeholder="Create a demo password">
+      <button class="primary" style="width:100%">Create Account</button>
+    </form>
+    <p>Already registered? <a href="#" onclick="showLogin();return false">Login</a></p>
+    <p class="notice">Demo only. Do not use real passwords or personal details.</p>`;
 }
-function signup(){
-let name=document.getElementById("signupName").value.trim();
-let email=document.getElementById("signupEmail").value.trim();
-let password=document.getElementById("signupPassword").value;
-if(!name||!email||!password){alert("Please fill all fields.");return}
-if(!email.includes("@")){alert("Enter a valid email.");return}
-customer={name:name,email:email};
-showProfile();
+
+function loginDemo(e){
+  e.preventDefault();
+  customer={
+    name:document.getElementById("loginEmail").value.split("@")[0],
+    email:document.getElementById("loginEmail").value
+  };
+  updateAccountButton();
+  openAccount();
 }
-function login(){
-let email=document.getElementById("loginEmail").value.trim();
-let password=document.getElementById("loginPassword").value;
-if(!email||!password){alert("Please fill both fields.");return}
-customer={name:"GAZO Customer",email:email};
-showProfile();
+
+function signupDemo(e){
+  e.preventDefault();
+  customer={
+    name:document.getElementById("signupName").value.trim(),
+    email:document.getElementById("signupEmail").value.trim()
+  };
+  updateAccountButton();
+  openAccount();
 }
-function showProfile(){
-document.getElementById("accountBtn").textContent="My Profile";
-document.getElementById("authContent").innerHTML=`
-<div class="profile">
-<div class="avatar">👤</div>
-<h2>My Profile</h2>
-<h3>${escapeText(customer.name)}</h3>
-<p>${escapeText(customer.email)}</p>
-<p>This is a temporary demo profile.</p>
-<button class="auth-main" onclick="logout()">Logout</button>
-</div>`;
-}
+
 function logout(){
-customer=null;
-document.getElementById("accountBtn").textContent="Login";
-showLogin();
+  customer=null;
+  updateAccountButton();
+  showLogin();
 }
-function escapeText(value){
-return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function updateAccountButton(){
+  document.getElementById("accountButton").textContent=customer?"Profile":"Login";
 }
-showProducts();
+
+function closeModal(id){
+  document.getElementById(id).style.display="none";
+}
+
+function closeAllModals(){
+  document.querySelectorAll(".modal").forEach(m=>m.style.display="none");
+}
+
+window.addEventListener("click",function(e){
+  if(e.target.classList.contains("modal")) e.target.style.display="none";
+});
+
+renderProducts();
 updateCart();
 </script>
 </body>
