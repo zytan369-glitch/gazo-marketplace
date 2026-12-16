@@ -186,10 +186,12 @@ function safeText(value){
 }
 
 function safeImage(url){
+ if(typeof url==="string" && /^data:image\/(jpeg|png|webp|gif);base64,/i.test(url)) return url;
  try{
   const u=new URL(url);
   return ["http:","https:"].includes(u.protocol)?u.href:"";
  }catch(e){return "";}
+}
 }
 
 function renderProducts(){
